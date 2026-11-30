@@ -51,7 +51,7 @@ begin
   insert into public.store_subscriptions (
     store_id, plan_id, status, monthly_price_snapshot, setup_fee_snapshot, setup_fee_status, started_at
   ) values (
-    v_store_id, v_plan_id, 'active', 59.90, 100.00, 'waived', now()
+    v_store_id, v_plan_id, 'active', 49.90, 100.00, 'waived', now()
   );
 
   insert into public.categories (store_id, name, description, sort_order, is_active)

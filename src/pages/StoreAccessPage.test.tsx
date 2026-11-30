@@ -71,7 +71,7 @@ function buildAccess(
       plan_code: planCode,
       plan_name: planCode === 'menu' ? 'Cardápio Digital' : 'Cardápio + NFC',
       status: 'active',
-      monthly_price_snapshot: planCode === 'menu' ? 29.9 : 44.9,
+      monthly_price_snapshot: planCode === 'menu' ? 19.9 : 39.9,
       setup_fee_snapshot: 100,
       setup_fee_status: 'paid',
       started_at: '2026-01-01T00:00:00Z',

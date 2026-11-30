@@ -1,12 +1,12 @@
 # Planos Comerciais, Recursos e Assinaturas (MVP)
 
-## 1. Planos Aprovados (`0006_seed_plans_and_features.sql` + `0007_basic_and_scheduled_promotions.sql`)
+## 1. Planos Aprovados (`0006_seed_plans_and_features.sql` + `0007_basic_and_scheduled_promotions.sql` + `0012_basic_promotions_in_base_plan.sql` + `0015_update_plan_monthly_prices.sql`)
 
 | Código (`code`) | Nome comercial | Mensalidade | Taxa de implantação | Recursos (`feature_key`) |
 |---|---|---:|---:|---|
 | `menu` | Cardápio Digital | **R$ 19,90/mês** | **R$ 100,00** | `digital_menu`, `qr_code`, `basic_promotions` |
-| `menu_nfc` | Cardápio + NFC | **R$ 49,90/mês** | **R$ 150,00** | `digital_menu`, `qr_code`, `nfc_access`, `basic_promotions` |
-| `menu_nfc_promotions` | Cardápio + NFC + Promoções | **R$ 59,90/mês** | **R$ 100,00** | `digital_menu`, `qr_code`, `nfc_access`, `basic_promotions`, `scheduled_promotions` |
+| `menu_nfc` | Cardápio + NFC | **R$ 39,90/mês** | **R$ 150,00** | `digital_menu`, `qr_code`, `nfc_access`, `basic_promotions` |
+| `menu_nfc_promotions` | Cardápio + NFC + Promoções | **R$ 49,90/mês** | **R$ 100,00** | `digital_menu`, `qr_code`, `nfc_access`, `basic_promotions`, `scheduled_promotions` |
 
 ### Notas Comerciais Importantes
 

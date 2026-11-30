@@ -47,8 +47,8 @@ begin
   select monthly_price, setup_fee into v_m3, v_s3 from public.plans where code = 'menu_nfc_promotions';
 
   perform pg_temp.assert_true(v_m1 = 19.90 and v_s1 = 100.00, 'Plano menu deve ser R$ 19,90 e R$ 100,00.');
-  perform pg_temp.assert_true(v_m2 = 49.90 and v_s2 = 150.00, 'Plano menu_nfc deve ser R$ 49,90 e R$ 150,00.');
-  perform pg_temp.assert_true(v_m3 = 59.90 and v_s3 = 100.00, 'Plano menu_nfc_promotions deve ser R$ 59,90 e R$ 100,00.');
+  perform pg_temp.assert_true(v_m2 = 39.90 and v_s2 = 150.00, 'Plano menu_nfc deve ser R$ 39,90 e R$ 150,00.');
+  perform pg_temp.assert_true(v_m3 = 49.90 and v_s3 = 100.00, 'Plano menu_nfc_promotions deve ser R$ 49,90 e R$ 100,00.');
 
   perform pg_temp.assert_true(
     (select array_agg(feature_key order by feature_key) from public.plan_features pf join public.plans p on p.id = pf.plan_id where p.code = 'menu')
@@ -141,8 +141,8 @@ begin
 
   insert into public.store_subscriptions (store_id, plan_id, status, monthly_price_snapshot, setup_fee_snapshot, setup_fee_status, started_at) values
     (v_store_a, v_plan_1, 'active', 19.90, 100.00, 'paid', now()),
-    (v_store_b, v_plan_2, 'active', 49.90, 150.00, 'paid', now()),
-    (v_store_c, v_plan_3, 'active', 59.90, 100.00, 'paid', now());
+    (v_store_b, v_plan_2, 'active', 39.90, 150.00, 'paid', now()),
+    (v_store_c, v_plan_3, 'active', 49.90, 100.00, 'paid', now());
 
   insert into public.store_memberships (store_id, user_id, role) values
     (v_store_a, v_owner_a, 'owner'),

@@ -30,7 +30,7 @@ const PLANS = [
   {
     name: 'Cardápio + NFC',
     subtitle: 'Acesso por aproximação nas mesas e no balcão com etiquetas NFC',
-    price: 'R$ 49,90',
+    price: 'R$ 39,90',
     period: '/mês',
     setupFeeOriginal: 'R$ 250,00',
     setupFeePromo: 'R$ 150,00',
@@ -45,7 +45,7 @@ const PLANS = [
   {
     name: 'Cardápio + NFC + Promoções',
     subtitle: 'Operação completa com campanhas agendadas e recorrentes',
-    price: 'R$ 59,90',
+    price: 'R$ 49,90',
     period: '/mês',
     setupFeeOriginal: 'R$ 300,00',
     setupFeePromo: 'R$ 100,00',

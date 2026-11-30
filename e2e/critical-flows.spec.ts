@@ -9,8 +9,8 @@ test.describe('Fluxos públicos e autenticação (smoke responsivo)', () => {
 
     await expect(page.getByText('Cardápio Digital', { exact: true }).first()).toBeVisible();
     await expect(page.getByText('R$ 19,90/mês')).toBeVisible();
+    await expect(page.getByText('R$ 39,90/mês')).toBeVisible();
     await expect(page.getByText('R$ 49,90/mês')).toBeVisible();
-    await expect(page.getByText('R$ 59,90/mês')).toBeVisible();
   });
 
   test('rotas de login do estabelecimento e do operador carregam acessíveis por teclado', async ({

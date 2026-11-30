@@ -130,7 +130,7 @@ describe('FeatureGating & PlatformDashboardPage', () => {
         { plan_code: 'menu', plan_name: 'Cardápio Digital', count: 1 },
         { plan_code: 'menu_nfc', plan_name: 'Cardápio + NFC', count: 1 },
       ],
-      estimated_mrr: 49.9,
+      estimated_mrr: 39.9,
       active_billing_subscriptions_count: 1,
       pending_onboarding_count: 1,
       upcoming_billings: [],
@@ -154,6 +154,6 @@ describe('FeatureGating & PlatformDashboardPage', () => {
       expect(screen.getByText('MRR Operacional Estimado')).toBeInTheDocument();
     });
     expect(screen.getByText(/não representa contabilidade/i)).toBeInTheDocument();
-    expect(screen.getByText(/R\$\s?49,90/)).toBeInTheDocument();
+    expect(screen.getByText(/R\$\s?39,90/)).toBeInTheDocument();
   });
 });
