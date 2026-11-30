@@ -61,6 +61,11 @@ export function ProductsPage() {
   const [promoProductId, setPromoProductId] = useState<string | null>(null);
   const [previewProduct, setPreviewProduct] = useState<PublicMenuProduct | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<ProductRow | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, true>>({});
+
+  const markImageFailed = (src: string) => {
+    setFailedImages((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+  };
 
   const { data: categories = [], isLoading: catLoading } = useQuery({
     queryKey: ['categories', storeId],
@@ -433,12 +438,20 @@ export function ProductsPage() {
                   <Card key={product.id} className="p-4">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex items-start gap-3.5">
-                        {thumbUrl ? (
-                          <img
-                            src={thumbUrl}
-                            alt={product.name}
-                            className="h-16 w-16 shrink-0 rounded-xl object-cover"
-                          />
+                        {thumbUrl && !failedImages[thumbUrl] ? (
+                          <button
+                            type="button"
+                            onClick={() => void openPreview(product)}
+                            aria-label={`Visualizar imagem de ${product.name}`}
+                            className="group relative h-16 w-16 shrink-0 overflow-hidden rounded-xl focus:outline-none"
+                          >
+                            <img
+                              src={thumbUrl}
+                              alt={product.name}
+                              onError={() => markImageFailed(thumbUrl)}
+                              className="h-16 w-16 rounded-xl object-cover transition-transform group-hover:scale-105"
+                            />
+                          </button>
                         ) : (
                           <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xs text-slate-400">
                             Sem foto

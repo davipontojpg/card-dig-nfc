@@ -11,9 +11,11 @@ export const supabase = createClient<Database>(env.supabaseUrl, env.supabasePubl
 });
 
 export function getPublicStorageUrl(bucket: string, path: string | null | undefined): string | null {
-  if (!path) return null;
-  if (/^https?:\/\//i.test(path) || path.startsWith('/')) return path;
-  const { data } = supabase.storage.from(bucket).getPublicUrl(path);
+  const trimmed = path?.trim();
+  if (!trimmed) return null;
+  if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith('/')) return trimmed;
+  if (trimmed.startsWith('catalog/')) return `/${trimmed}`;
+  const { data } = supabase.storage.from(bucket).getPublicUrl(trimmed);
   return data.publicUrl;
 }
 

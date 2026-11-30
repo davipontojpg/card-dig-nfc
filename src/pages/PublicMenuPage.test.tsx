@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router';
@@ -416,5 +416,89 @@ describe('PublicMenuPage', () => {
     expect(screen.getAllByText('Combo Sextou').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('2x Smash Duplo').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/R\$\s?69,90/).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('renderiza imagem absoluta do catálogo, permite ampliar no modal e oculta miniatura se falhar', async () => {
+    const imageUrl =
+      'https://card-dig-nfc.davyybest123.workers.dev/catalog/adega-do-jota/energeticos-redbull.jpg';
+
+    vi.spyOn(publicMenuService, 'getBySlug').mockResolvedValue({
+      status: 'ok',
+      evaluated_at: '2026-11-30T22:00:00Z',
+      store: {
+        id: 'store-jota',
+        name: 'Adega do Jota',
+        slug: 'adega-do-jota',
+        business_type: 'Adega',
+        description: null,
+        logo_path: null,
+        primary_color: '#cc8914',
+        public_phone: null,
+        public_address: null,
+        timezone: 'America/Sao_Paulo',
+      },
+      features: {
+        digital_menu: true,
+        qr_code: true,
+        basic_promotions: true,
+        scheduled_promotions: false,
+      },
+      active_promotions: [],
+      highlighted_products: [],
+      bundles: [],
+      categories: [
+        {
+          id: 'cat-1',
+          name: 'Energéticos',
+          description: null,
+          sort_order: 1,
+          products: [
+            {
+              id: 'prod-redbull',
+              category_id: 'cat-1',
+              name: 'Red Bull 250ml',
+              description: 'Energético gelado',
+              price: 12,
+              image_path: imageUrl,
+              is_available: true,
+              is_featured: false,
+              sort_order: 1,
+              promotion: null,
+              option_groups: [],
+            },
+          ],
+        },
+      ],
+    });
+
+    const user = userEvent.setup();
+    renderPublicMenu('adega-do-jota');
+
+    const thumb = await screen.findByAltText('Red Bull 250ml');
+    expect(thumb).toHaveAttribute('src', imageUrl);
+
+    await user.click(screen.getByText('Red Bull 250ml'));
+
+    const enlargeButton = await screen.findByRole('button', {
+      name: 'Ampliar imagem de Red Bull 250ml',
+    });
+    await user.click(enlargeButton);
+
+    const lightbox = await screen.findByRole('dialog', {
+      name: 'Imagem ampliada de Red Bull 250ml',
+    });
+    expect(lightbox).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Fechar imagem ampliada' }));
+    expect(
+      screen.queryByRole('dialog', { name: 'Imagem ampliada de Red Bull 250ml' })
+    ).not.toBeInTheDocument();
+
+    // Fecha o modal do produto e testa fallback quando a miniatura dispara erro de carregamento
+    await user.keyboard('{Escape}');
+    fireEvent.error(thumb);
+    await waitFor(() => {
+      expect(screen.queryByAltText('Red Bull 250ml')).not.toBeInTheDocument();
+    });
   });
 });

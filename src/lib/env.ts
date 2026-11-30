@@ -20,9 +20,22 @@ function readPublicEnv(): { validation: EnvValidationResult; config: EnvConfig }
     (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() ||
     (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ||
     '';
+  const configuredAppUrl = (import.meta.env.VITE_PUBLIC_APP_URL as string | undefined)?.trim() ?? '';
+  const browserOrigin = typeof window !== 'undefined' ? window.location.origin : '';
+  const browserHost = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+  const browserIsRemote =
+    Boolean(browserHost) &&
+    browserHost !== 'localhost' &&
+    browserHost !== '127.0.0.1' &&
+    browserHost !== '0.0.0.0';
+  const configuredIsLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?(\/|$)/i.test(
+    configuredAppUrl
+  );
+
   const rawAppUrl =
-    (import.meta.env.VITE_PUBLIC_APP_URL as string | undefined)?.trim() ||
-    (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5173');
+    (browserIsRemote && configuredIsLocalhost ? browserOrigin : configuredAppUrl) ||
+    browserOrigin ||
+    'http://localhost:5173';
 
   const safeAppUrl = rawAppUrl.replace(/\/+$/, '') || 'http://localhost:5173';
   const fallbackConfig: EnvConfig = {

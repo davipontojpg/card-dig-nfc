@@ -803,7 +803,7 @@ function PromotionsManager() {
                               overrideTextMap[prod.id] ??
                               (selection.discount_value_override !== null &&
                               selection.discount_value_override !== undefined
-                                ? formatDecimalForInput(selection.discount_value_override)
+                                ? formatDecimalForInput(Number(selection.discount_value_override))
                                 : '')
                             }
                             onChange={(e) =>

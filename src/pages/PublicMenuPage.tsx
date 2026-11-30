@@ -34,6 +34,11 @@ export function PublicMenuPage() {
   const isPreviewRequest = searchParams.get('preview') === '1';
   const [search, setSearch] = useState('');
   const [selectedProduct, setSelectedProduct] = useState<PublicMenuProduct | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, true>>({});
+
+  const markImageFailed = (src: string) => {
+    setFailedImages((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+  };
 
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ['public-menu', slug, isPreviewRequest ? 'preview' : 'public'],
@@ -173,10 +178,11 @@ export function PublicMenuPage() {
         style={{ backgroundColor: accentColor, color: contrastText }}
       >
         <div className="mx-auto flex max-w-3xl items-start gap-4">
-          {logoUrl ? (
+          {logoUrl && !failedImages[logoUrl] ? (
             <img
               src={logoUrl}
               alt={`Logotipo de ${store.name}`}
+              onError={() => markImageFailed(logoUrl)}
               className="h-16 w-16 shrink-0 rounded-2xl border border-white/25 bg-white object-cover sm:h-20 sm:w-20"
             />
           ) : (
@@ -289,10 +295,11 @@ export function PublicMenuPage() {
                           </span>
                         </div>
                       </div>
-                      {hpThumb ? (
+                      {hpThumb && !failedImages[hpThumb] ? (
                         <img
                           src={hpThumb}
                           alt={hp.name}
+                          onError={() => markImageFailed(hpThumb)}
                           className="h-14 w-14 shrink-0 rounded-lg object-cover"
                         />
                       ) : null}
@@ -556,12 +563,13 @@ export function PublicMenuPage() {
                         </div>
                       </div>
 
-                      {thumbUrl ? (
+                      {thumbUrl && !failedImages[thumbUrl] ? (
                         <img
                           src={thumbUrl}
                           alt={product.name}
                           loading="lazy"
                           decoding="async"
+                          onError={() => markImageFailed(thumbUrl)}
                           className={`h-24 w-24 shrink-0 rounded-xl object-cover sm:h-28 sm:w-28 ${
                             !product.is_available ? 'grayscale' : ''
                           }`}
