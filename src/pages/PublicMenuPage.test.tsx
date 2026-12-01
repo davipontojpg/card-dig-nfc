@@ -501,4 +501,103 @@ describe('PublicMenuPage', () => {
       expect(screen.queryByAltText('Red Bull 250ml')).not.toBeInTheDocument();
     });
   });
+
+  it('limpa busca pelo botão dedicado, exibe percentual de desconto e expande descrição longa', async () => {
+    const longDescription =
+      'LAPA!!!! Trazemos as melhores opções de bebidas, combos, narguilés, e uma boa variedade de comidas para você aproveitar com os amigos! Faça seu pedido no caixa.';
+
+    vi.spyOn(publicMenuService, 'getBySlug').mockResolvedValue({
+      status: 'ok',
+      evaluated_at: '2026-12-01T20:00:00Z',
+      store: {
+        id: 'store-ux',
+        name: 'Adega do Jota',
+        slug: 'adega-do-jota',
+        business_type: 'Adega',
+        description: longDescription,
+        logo_path: null,
+        primary_color: '#cc8914',
+        public_phone: '(31) 98298-3073',
+        public_address: 'R. Horizonte, 88 - Centro, São José da Lapa - MG',
+        timezone: 'America/Sao_Paulo',
+      },
+      features: {
+        digital_menu: true,
+        qr_code: true,
+        basic_promotions: true,
+        scheduled_promotions: false,
+      },
+      active_promotions: [],
+      highlighted_products: [
+        {
+          product_id: 'prod-batata',
+          name: 'Porção de Batata c/ Cheddar e Bacon (Grande)',
+          original_price: 40,
+          promotional_price: 34,
+          image_path: null,
+        },
+      ],
+      bundles: [],
+      categories: [
+        {
+          id: 'cat-porcoes',
+          name: 'Porções',
+          description: null,
+          sort_order: 1,
+          products: [
+            {
+              id: 'prod-batata',
+              category_id: 'cat-porcoes',
+              name: 'Porção de Batata c/ Cheddar e Bacon (Grande)',
+              description: 'Batata crocante com cheddar cremoso e bacon em cubos.',
+              price: 40,
+              image_path: null,
+              is_available: true,
+              is_featured: false,
+              sort_order: 1,
+              promotion: {
+                promotion_id: 'promo-batata',
+                name: 'Oferta da Casa',
+                description: null,
+                discount_type: 'fixed_price',
+                discount_value: 34,
+                original_price: 40,
+                promotional_price: 34,
+                schedule_type: 'always',
+              },
+              option_groups: [],
+            },
+          ],
+        },
+      ],
+    });
+
+    const user = userEvent.setup();
+    renderPublicMenu('adega-do-jota');
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'Adega do Jota' })).toBeInTheDocument();
+    });
+
+    // Descrição longa tem toggle Ver mais / Ver menos
+    const expandBtn = screen.getByRole('button', { name: 'Ver mais' });
+    await user.click(expandBtn);
+    expect(screen.getByRole('button', { name: 'Ver menos' })).toBeInTheDocument();
+
+    // Percentual de desconto visível (-15%)
+    expect(screen.getAllByText('-15%').length).toBeGreaterThanOrEqual(1);
+
+    // Busca + contador + botão Limpar busca no input
+    const searchInput = screen.getByRole('searchbox', { name: 'Buscar no cardápio' });
+    await user.type(searchInput, 'Batata');
+    expect(screen.getByText('1 item encontrado')).toBeInTheDocument();
+
+    const clearButton = screen.getByRole('button', { name: 'Limpar busca' });
+    await user.click(clearButton);
+
+    expect(searchInput).toHaveValue('');
+    expect(
+      screen.getAllByText('Porção de Batata c/ Cheddar e Bacon (Grande)').length
+    ).toBeGreaterThanOrEqual(1);
+  });
 });

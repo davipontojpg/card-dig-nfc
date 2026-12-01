@@ -43,7 +43,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex w-full max-w-full items-end justify-center overflow-x-hidden bg-slate-950/60 p-0 backdrop-blur-xs sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -54,23 +54,31 @@ export function Modal({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className={`w-full ${maxWidthClass} max-h-[92vh] overflow-y-auto rounded-t-3xl bg-white shadow-2xl focus:outline-none sm:rounded-2xl`}
+        className={`flex w-full max-w-full flex-col overflow-hidden ${maxWidthClass} max-h-[90dvh] rounded-t-3xl bg-white shadow-2xl focus:outline-none sm:rounded-2xl`}
       >
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-100 bg-white px-5 py-4">
-          <div>
-            <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-            {description ? <p className="mt-0.5 text-sm text-slate-500">{description}</p> : null}
+        <div
+          aria-hidden="true"
+          className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-stone-300 sm:hidden"
+        />
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-stone-100 bg-white px-4 pt-3 pb-3.5 sm:px-5 sm:py-4">
+          <div className="min-w-0 flex-1">
+            <h2 className="break-words text-lg font-bold leading-snug text-stone-900">{title}</h2>
+            {description ? (
+              <p className="mt-0.5 break-words text-sm text-stone-500">{description}</p>
+            ) : null}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar janela"
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-600 transition-colors hover:bg-stone-200 hover:text-stone-900"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="p-5">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-5 sm:py-5">
+          {children}
+        </div>
       </div>
     </div>
   );

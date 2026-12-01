@@ -163,6 +163,49 @@ export function formatTimeShort(timeValue: string | null | undefined): string {
   return timeValue.slice(0, 5);
 }
 
+/**
+ * Calcula a porcentagem inteira de desconto quando o preço promocional é menor que o original.
+ */
+export function getDiscountPercent(
+  originalPrice: number,
+  promotionalPrice: number
+): number | null {
+  if (
+    !Number.isFinite(originalPrice) ||
+    !Number.isFinite(promotionalPrice) ||
+    originalPrice <= 0 ||
+    promotionalPrice >= originalPrice
+  ) {
+    return null;
+  }
+  const pct = Math.round(((originalPrice - promotionalPrice) / originalPrice) * 100);
+  return pct >= 1 ? pct : null;
+}
+
+/**
+ * Formata orientação amigável de seleção para grupos de adicionais/opções.
+ */
+export function formatOptionSelectionHint(
+  min: number,
+  max: number,
+  isRequired: boolean
+): string {
+  const safeMin = Math.max(0, Math.floor(min));
+  const safeMax = Math.max(safeMin, Math.floor(max));
+
+  if (isRequired || safeMin > 0) {
+    if (safeMin === safeMax) {
+      return safeMin === 1 ? 'Escolha 1 opção' : `Escolha ${safeMin} opções`;
+    }
+    return `Escolha de ${safeMin} a ${safeMax} ${safeMax === 1 ? 'opção' : 'opções'}`;
+  }
+
+  if (safeMax <= 1) {
+    return 'Opcional • até 1 opção';
+  }
+  return `Opcional • escolha até ${safeMax} opções`;
+}
+
 export function formatWeekdaysSummary(weekdays: number[] | null | undefined): string {
   if (!weekdays || weekdays.length === 0) return '—';
   const sorted = [...new Set(weekdays)].sort((a, b) => a - b);
